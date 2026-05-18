@@ -1,0 +1,1259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shah Rukh Khan D. Biao | Data Science Portfolio</title>
+    <meta
+      name="description"
+      content="Resume-style portfolio for Shah Rukh Khan D. Biao, focused on data science, data operations, and practical software development."
+    />
+    <script>
+      (() => {
+        const savedTheme = (() => {
+          try {
+            return localStorage.getItem("theme");
+          } catch {
+            return null;
+          }
+        })();
+        const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        const theme = savedTheme || (prefersDark ? "dark" : "light");
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #ffffff;
+        --surface: #ffffff;
+        --surface-soft: #f8fafc;
+        --text: #080808;
+        --muted: #4f4f4f;
+        --soft: #f7f7f7;
+        --line: #e9e9e9;
+        --line-strong: #d6d6d6;
+        --faint: #f4f4f4;
+        --button-bg: #ffffff;
+        --button-hover: #f5f5f5;
+        --primary-bg: #080808;
+        --primary-text: #ffffff;
+        --badge-bg: #f8fafc;
+        --badge-text: #1f2937;
+        --tag-bg: #ffffff;
+        --access-bg: #282828;
+        --access-border: #a0a0a0;
+        --access-muted: #a9a9a9;
+        --gallery-stripe: #f4f4f4;
+        --caption-bg: rgba(255, 255, 255, 0.88);
+        --max: 1088px;
+      }
+
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --bg: #0e1117;
+        --surface: #151922;
+        --surface-soft: #121720;
+        --text: #f4f6f8;
+        --muted: #a7b0bd;
+        --soft: #171c25;
+        --line: #29313d;
+        --line-strong: #3a4350;
+        --faint: #242b36;
+        --button-bg: #151922;
+        --button-hover: #1d2430;
+        --primary-bg: #f4f6f8;
+        --primary-text: #10141b;
+        --badge-bg: #151b24;
+        --badge-text: #e6eaf0;
+        --tag-bg: #121720;
+        --access-bg: #181d26;
+        --access-border: #3a4350;
+        --access-muted: #9aa4b2;
+        --gallery-stripe: #1b2029;
+        --caption-bg: rgba(18, 23, 32, 0.88);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font-family:
+          Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+          "Segoe UI", sans-serif;
+        font-size: 14px;
+        line-height: 1.58;
+        transition:
+          background 180ms ease,
+          color 180ms ease;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .page {
+        width: min(100%, var(--max));
+        margin: 0 auto;
+        padding: 16px 24px 42px;
+      }
+
+      .masthead {
+        display: grid;
+        grid-template-columns: 180px minmax(0, 1fr);
+        gap: 30px;
+        padding-bottom: 32px;
+        position: relative;
+      }
+
+      .avatar {
+        aspect-ratio: 1;
+        border: 1px solid var(--line);
+        display: block;
+        object-fit: cover;
+        transition:
+          opacity 180ms ease,
+          border-color 180ms ease;
+        width: 100%;
+      }
+
+      .identity {
+        padding-top: 8px;
+        padding-right: 52px;
+      }
+
+      .theme-toggle {
+        align-items: center;
+        background: var(--button-bg);
+        border: 1px solid var(--line-strong);
+        border-radius: 999px;
+        color: var(--text);
+        cursor: pointer;
+        display: inline-flex;
+        height: 30px;
+        justify-content: center;
+        padding: 0;
+        position: absolute;
+        right: 0;
+        top: 0;
+        transition:
+          background 180ms ease,
+          border-color 180ms ease,
+          color 180ms ease;
+        width: 44px;
+      }
+
+      .theme-toggle:hover {
+        background: var(--button-hover);
+        border-color: var(--line-strong);
+      }
+
+      .theme-toggle svg {
+        height: 14px;
+        width: 14px;
+      }
+
+      .moon-icon,
+      html[data-theme="dark"] .sun-icon {
+        display: none;
+      }
+
+      html[data-theme="dark"] .moon-icon {
+        display: block;
+      }
+
+      .name-row {
+        align-items: center;
+        display: flex;
+        gap: 8px;
+        margin-bottom: 3px;
+      }
+
+      h1 {
+        font-size: 29px;
+        font-weight: 800;
+        line-height: 1.12;
+        margin-bottom: 0;
+      }
+
+      .verified {
+        align-items: center;
+        background: #178be8;
+        border-radius: 999px;
+        color: #ffffff;
+        display: inline-flex;
+        height: 16px;
+        justify-content: center;
+        width: 16px;
+      }
+
+      .location {
+        align-items: center;
+        display: flex;
+        gap: 6px;
+        font-size: 15px;
+        margin-bottom: 14px;
+      }
+
+      .location svg,
+      .button svg,
+      .badge svg,
+      .contact-row svg {
+        height: 14px;
+        width: 14px;
+      }
+
+      .subtitle {
+        color: var(--text);
+        font-size: 18px;
+        line-height: 1.35;
+        margin-bottom: 14px;
+        max-width: 760px;
+      }
+
+      .top-actions {
+        align-items: flex-start;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .button {
+        align-items: center;
+        background: var(--button-bg);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--text);
+        display: inline-flex;
+        font-size: 13px;
+        font-weight: 650;
+        gap: 7px;
+        justify-content: center;
+        min-height: 34px;
+        padding: 7px 11px;
+        transition:
+          background 160ms ease,
+          border-color 160ms ease,
+          color 160ms ease;
+      }
+
+      .button.primary {
+        background: var(--primary-bg);
+        border-color: var(--primary-bg);
+        color: var(--primary-text);
+      }
+
+      .button:hover {
+        background: var(--button-hover);
+        border-color: var(--line-strong);
+      }
+
+      .button.primary:hover {
+        opacity: 0.88;
+      }
+
+      .badge-strip {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .badge {
+        align-items: center;
+        background: var(--badge-bg);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--badge-text);
+        display: inline-flex;
+        font-size: 12px;
+        font-weight: 650;
+        gap: 6px;
+        line-height: 1.2;
+        padding: 5px 9px;
+      }
+
+      .badge svg {
+        color: var(--muted);
+      }
+
+      .cert-highlight {
+        display: grid;
+        gap: 12px;
+      }
+
+      .cert-banner {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        display: block;
+        height: auto;
+        max-height: 165px;
+        max-width: 100%;
+        object-fit: contain;
+        padding: 5px;
+        width: 100%;
+      }
+
+      .highlight-copy {
+        border-left: 1px solid var(--line-strong);
+        padding-left: 14px;
+      }
+
+      .highlight-copy h3 {
+        margin-bottom: 4px;
+      }
+
+      .resume-grid {
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 335px;
+      }
+
+      .main-column {
+        background: var(--surface);
+        border-left: 1px solid var(--faint);
+        border-right: 1px solid var(--faint);
+      }
+
+      .side-column {
+        background: var(--surface);
+        border-right: 1px solid var(--faint);
+      }
+
+      section,
+      .experience-panel {
+        border-bottom: 1px solid var(--line);
+        padding: 24px 20px 28px;
+      }
+
+      section:last-child,
+      .experience-panel {
+        border-bottom: 0;
+      }
+
+      h2 {
+        font-size: 21px;
+        font-weight: 800;
+        letter-spacing: 0;
+        line-height: 1.2;
+        margin-bottom: 11px;
+      }
+
+      h3 {
+        font-size: 16px;
+        line-height: 1.35;
+        margin-bottom: 5px;
+      }
+
+      .about-copy {
+        max-width: 660px;
+      }
+
+      .about-copy p {
+        font-size: 16px;
+        line-height: 1.55;
+        margin-bottom: 18px;
+      }
+
+      .about-copy p:last-child {
+        margin-bottom: 0;
+      }
+
+      .tags,
+      .project-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 7px;
+      }
+
+      .tag,
+      .project-tags span {
+        background: var(--tag-bg);
+        border: 1px solid var(--line);
+        color: var(--text);
+        font-size: 12px;
+        line-height: 1.2;
+        padding: 4px 8px;
+      }
+
+      .skill-group {
+        margin-bottom: 14px;
+      }
+
+      .skill-group:last-child {
+        margin-bottom: 0;
+      }
+
+      .skill-group p,
+      .meta,
+      .project-card p,
+      .cert-row p,
+      .timeline-card p {
+        color: var(--muted);
+        margin-bottom: 0;
+      }
+
+      .projects {
+        display: grid;
+        gap: 10px;
+      }
+
+      .project-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        padding: 14px;
+      }
+
+      .project-card:hover {
+        border-color: var(--line-strong);
+        background: var(--soft);
+      }
+
+      .project-head {
+        align-items: start;
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 6px;
+      }
+
+      .role {
+        color: var(--muted);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+
+      .project-tags {
+        margin-top: 10px;
+      }
+
+      .status {
+        color: var(--muted);
+        display: inline-flex;
+        font-size: 12px;
+        font-weight: 650;
+        margin-bottom: 6px;
+      }
+
+      .cert-list {
+        border-top: 1px solid var(--line);
+      }
+
+      .cert-row {
+        border-bottom: 1px solid var(--line);
+        padding: 13px 0;
+      }
+
+      .cert-row.has-thumb {
+        align-items: start;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 104px;
+        gap: 14px;
+      }
+
+      .cert-row:last-child {
+        border-bottom: 0;
+      }
+
+      .cert-thumb {
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        display: block;
+        height: auto;
+        margin-top: 3px;
+        width: 100%;
+      }
+
+      .skills-line {
+        color: var(--text);
+        font-size: 12px;
+        margin-top: 7px;
+      }
+
+      .contact-list {
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+
+      .contact-row {
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: 22px 82px 1fr;
+        gap: 9px;
+        padding: 10px 12px;
+      }
+
+      .contact-row:last-child {
+        border-bottom: 0;
+      }
+
+      .contact-row span,
+      .year {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .contact-row a:hover {
+        text-decoration: underline;
+      }
+
+      .membership-card {
+        margin-bottom: 24px;
+      }
+
+      .access-card {
+        align-items: center;
+        background: var(--access-bg);
+        border: 1px solid var(--access-border);
+        color: #ffffff;
+        display: flex;
+        justify-content: center;
+        min-height: 210px;
+        padding: 10px;
+      }
+
+      .certificate-card-image {
+        background: var(--surface);
+        border-radius: 5px;
+        display: block;
+        height: 100%;
+        max-height: 190px;
+        object-fit: contain;
+        width: 100%;
+      }
+
+      .side-banner {
+        background: var(--badge-bg);
+        border: 1px solid var(--line);
+        border-top: 0;
+        color: var(--badge-text);
+        font-size: 14px;
+        font-weight: 800;
+        line-height: 1.15;
+        padding: 10px 14px;
+      }
+
+      .timeline {
+        border-left: 1px solid var(--line-strong);
+        display: grid;
+        gap: 18px;
+        margin-left: 6px;
+        padding-left: 18px;
+      }
+
+      .timeline-item {
+        position: relative;
+      }
+
+      .marker {
+        background: var(--text);
+        height: 11px;
+        left: -24px;
+        position: absolute;
+        top: 7px;
+        width: 11px;
+      }
+
+      .timeline-card {
+        padding-bottom: 2px;
+      }
+
+      .timeline-card h3 {
+        font-size: 15px;
+        margin-bottom: 3px;
+      }
+
+      .timeline-card p,
+      .cert-row p,
+      .project-card p,
+      .skill-group p,
+      .highlight-copy p {
+        font-size: 13px;
+        line-height: 1.5;
+      }
+
+      .timeline-card .tags {
+        margin-top: 8px;
+      }
+
+      .gallery {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 8px;
+        padding: 8px;
+      }
+
+      #gallery {
+        border-left: 1px solid var(--faint);
+        border-right: 1px solid var(--faint);
+      }
+
+      .gallery-item {
+        aspect-ratio: 4 / 3;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        display: block;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .gallery-item img {
+        display: block;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 180ms ease;
+        width: 100%;
+      }
+
+      .gallery-item.contain img {
+        background: var(--surface);
+        object-fit: contain;
+        padding: 6px;
+      }
+
+      .gallery-item:hover img,
+      .gallery-item:hover .gallery-visual {
+        transform: scale(1.035);
+      }
+
+      .gallery-visual {
+        align-items: end;
+        background:
+          linear-gradient(var(--surface), var(--surface)) padding-box,
+          repeating-linear-gradient(
+            135deg,
+            var(--gallery-stripe) 0,
+            var(--gallery-stripe) 8px,
+            var(--surface) 8px,
+            var(--surface) 16px
+          );
+        display: flex;
+        height: 100%;
+        padding: 10px;
+        transition: transform 180ms ease;
+        width: 100%;
+      }
+
+      .gallery-visual strong {
+        background: var(--caption-bg);
+        border: 1px solid var(--line);
+        border-radius: 6px;
+        display: inline-flex;
+        font-size: 11px;
+        line-height: 1.2;
+        padding: 5px 7px;
+      }
+
+      .footer {
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        display: flex;
+        font-size: 12px;
+        justify-content: space-between;
+        gap: 20px;
+        padding-top: 18px;
+        margin-top: 28px;
+      }
+
+      @media (max-width: 900px) {
+        .masthead,
+        .resume-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .avatar {
+          max-width: 220px;
+        }
+
+        .side-column {
+          border-left: 1px solid var(--faint);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .page {
+          width: 100%;
+          padding: 16px 16px 38px;
+        }
+
+        .masthead {
+          gap: 18px;
+          padding-bottom: 28px;
+        }
+
+        .identity {
+          padding-right: 0;
+        }
+
+        .theme-toggle {
+          right: 0;
+          top: 0;
+        }
+
+        .buttons {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          width: 100%;
+        }
+
+        .button {
+          width: 100%;
+        }
+
+        .badge-strip {
+          gap: 7px;
+        }
+
+        .cert-row.has-thumb {
+          grid-template-columns: 1fr;
+        }
+
+        .cert-thumb {
+          max-width: 180px;
+        }
+
+        .gallery {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        h1 {
+          font-size: 26px;
+        }
+
+        .subtitle {
+          font-size: 16px;
+        }
+
+        .about-copy p {
+          font-size: 15px;
+        }
+
+        .project-head,
+        .footer {
+          flex-direction: column;
+        }
+
+        .role {
+          white-space: normal;
+        }
+
+        .contact-row {
+          grid-template-columns: 24px 1fr;
+        }
+
+        .contact-row span {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <header class="masthead">
+        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 4V2M12 22v-2M4 12H2M22 12h-2M5.6 5.6 4.2 4.2M19.8 19.8l-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
+            <path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M20 15.5A8 8 0 0 1 8.5 4 8.8 8.8 0 1 0 20 15.5Z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8" />
+          </svg>
+        </button>
+        <img
+          class="avatar"
+          id="profilePhoto"
+          src="ShaProfile.jpg"
+          data-light-src="ShaProfile.jpg"
+          data-dark-src="ShaProfileDarkMode.png"
+          alt="Shah Rukh Khan D. Biao profile photo"
+        />
+        <div class="identity">
+          <div class="name-row">
+            <h1>Shah Rukh Khan D. Biao</h1>
+            <span class="verified" aria-label="Verified">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m7 12 3 3 7-7" stroke="currentColor" stroke-width="3" />
+              </svg>
+            </span>
+          </div>
+          <div class="location">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21s7-5.7 7-12a7 7 0 1 0-14 0c0 6.3 7 12 7 12Z" stroke="currentColor" stroke-width="1.8" />
+              <path d="M12 11.5a2.3 2.3 0 1 0 0-4.6 2.3 2.3 0 0 0 0 4.6Z" stroke="currentColor" stroke-width="1.8" />
+            </svg>
+            Zamboanga City, Philippines
+          </div>
+          <p class="subtitle">
+            Associate Data Scientist Certified &middot; Data Operations Specialist &middot;
+            Full-Stack Developer
+          </p>
+          <div class="top-actions">
+            <div class="badge-strip" aria-label="Professional badges">
+              <div class="badge">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="m7 12 3 3 7-7" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                  <path d="M12 3.5 14.3 6l3.3-.4.4 3.3 2.5 2.3-2.5 2.3-.4 3.3-3.3-.4-2.3 2.5-2.3-2.5-3.3.4-.4-3.3-2.5-2.3L6 8.9l.4-3.3 3.3.4z" stroke="currentColor" stroke-linejoin="round" stroke-width="1.5" />
+                </svg>
+                DataCamp Associate Data Scientist
+              </div>
+              <div class="badge">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M8 12.5 10.5 15 16 9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                  <path d="M5 4h14v16H5z" stroke="currentColor" stroke-width="1.5" />
+                </svg>
+                Civil Service Exam Passer
+              </div>
+              <div class="badge">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M8 10h8M8 14h5" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
+                </svg>
+                BPO Data Operations
+              </div>
+            </div>
+            <div class="buttons">
+              <a class="button primary" href="#certifications">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 3h7l4 4v14H7z" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M14 3v5h5M9.5 13h5M9.5 17h5" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+                View Resume
+              </a>
+              <a class="button" href="mailto:exssasha@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8" />
+                  <path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" />
+                </svg>
+                Send Email
+              </a>
+              <a class="button" href="https://github.com/xashathebest" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M9 19c-4 1.2-4-2-5-2.5M15 22v-3.5c0-1 .3-1.7.8-2.2-2.7-.3-5.6-1.3-5.6-6A4.7 4.7 0 0 1 11.5 7 4.4 4.4 0 0 1 11.6 4s1-.3 3.4 1.3a11.6 11.6 0 0 1 6 0C23.4 3.7 24.4 4 24.4 4a4.4 4.4 0 0 1 .1 3 4.7 4.7 0 0 1 1.3 3.3c0 4.7-2.9 5.7-5.6 6 .5.5.8 1.3.8 2.4V22" transform="translate(-3 -1)" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" />
+                </svg>
+                GitHub
+              </a>
+              <a class="button" href="https://www.linkedin.com/in/shahrukhbiao02/" target="_blank" rel="noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.7" />
+                  <path d="M7.3 10v7M7.3 7v.1M11 17v-4c0-2.3 4.7-2.4 4.7 0v4" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" />
+                </svg>
+                LinkedIn
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="resume-grid">
+        <div class="main-column">
+          <section id="about">
+            <h2>About</h2>
+            <div class="about-copy">
+              <p>
+                I'm a Computer Science student and DataCamp Associate Data Scientist
+                certified, with hands-on experience in data operations, data cleaning,
+                Excel-based reporting, Asana workflows, revenue platform support, and
+                data integrity checks.
+              </p>
+              <p>
+                In my current BPO role, I work with operational data where accuracy,
+                consistency, and reliability matter every day. I help organize, clean,
+                verify, and track business data so teams can reduce manual reporting
+                errors and make better decisions.
+              </p>
+              <p>
+                I also build full-stack web applications using React, TypeScript, Golang,
+                Django, MySQL, and Tailwind CSS. This gives me the ability to work with
+                data and build dashboards, trackers, and internal tools that turn raw
+                information into usable systems.
+              </p>
+            </div>
+          </section>
+
+          <section id="data-focus">
+            <h2>Data Focus</h2>
+            <div class="tags">
+              <span class="tag">Data Cleaning</span><span class="tag">Data Integrity</span>
+              <span class="tag">Excel Reporting</span><span class="tag">API Data Extraction</span>
+              <span class="tag">Asana Workflow Tracking</span>
+              <span class="tag">Revenue Platform Operations</span>
+              <span class="tag">Data Validation</span><span class="tag">Operational Reporting</span>
+              <span class="tag">Python</span><span class="tag">SQL</span>
+              <span class="tag">Machine Learning Basics</span>
+              <span class="tag">Business Data Management</span>
+            </div>
+          </section>
+
+          <section id="certification-highlight">
+            <h2>Certification Highlight</h2>
+            <div class="cert-highlight">
+              <img
+                class="cert-banner"
+                src="DS Associate - LinkedIn.png"
+                alt="DataCamp Associate Data Scientist certification banner"
+              />
+              <div class="highlight-copy">
+                <h3>DataCamp Associate Data Scientist</h3>
+                <p>
+                  Certified in practical data science skills including Python, data
+                  cleaning, exploratory analysis, statistics, visualization, and machine
+                  learning fundamentals.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section id="tech-stack">
+            <h2>Tech Stack</h2>
+            <div class="skill-group">
+              <h3>Data &amp; Analytics</h3>
+              <p>Python, SQL, Excel, Data Cleaning, Data Integrity, Data Validation, API Data Extraction, Data Analysis, Data Literacy, Machine Learning Basics</p>
+            </div>
+            <div class="skill-group">
+              <h3>Operations &amp; Workflow Tools</h3>
+              <p>Asana, Excel Tracking, Revenue Platforms, Task Monitoring, Reporting, Process Accuracy, Business Operations</p>
+            </div>
+            <div class="skill-group">
+              <h3>Web Development</h3>
+              <p>React, TypeScript, JavaScript, Tailwind CSS, Chakra UI, Django, Golang, Fiber, PHP, MySQL, REST APIs</p>
+            </div>
+            <div class="skill-group">
+              <h3>Design &amp; Product</h3>
+              <p>Figma, UI/UX Design, Product Design, Dashboard Design, Responsive Web Design, User Flows</p>
+            </div>
+            <div class="skill-group">
+              <h3>Deployment &amp; Tools</h3>
+              <p>GitHub, Netlify, Render, Railway, PWA, Version Control</p>
+            </div>
+          </section>
+
+          <section id="projects">
+            <h2>Selected Work</h2>
+            <div class="projects">
+              <article class="project-card">
+                <div class="project-head">
+                  <h3>CloviaPH</h3>
+                  <span class="role">Lead Programmer &amp; Designer</span>
+                </div>
+                <span class="status">Active Project</span>
+                <p>A local bartering and trading platform focused on safe item exchange, verified users, trade matching, trust scoring, pickup/meetup flows, and PWA support.</p>
+                <div class="project-tags"><span>React</span><span>TypeScript</span><span>Golang</span><span>MySQL</span><span>PWA</span><span>UI/UX</span></div>
+              </article>
+            </div>
+          </section>
+
+          <section id="currently-building">
+            <h2>Currently Building</h2>
+            <div class="projects">
+              <article class="project-card">
+                <div class="project-head">
+                  <h3>VinTrack</h3>
+                  <span class="role">In Development</span>
+                </div>
+                <p>A BPO operations tracker being designed to organize Excel files, announcements, task completion time, and timeliness monitoring for operational visibility.</p>
+                <div class="project-tags"><span>BPO</span><span>Excel Tracking</span><span>Data Integrity</span><span>Dashboard</span></div>
+              </article>
+              <article class="project-card">
+                <div class="project-head">
+                  <h3>NutriTrack</h3>
+                  <span class="role">Research Concept</span>
+                </div>
+                <p>A data-driven meal planning concept for budget-constrained university students, focused on nutrition, affordability, and local food availability.</p>
+                <div class="project-tags"><span>Data Science</span><span>Optimization</span><span>Research</span><span>Python</span></div>
+              </article>
+            </div>
+          </section>
+
+          <section id="certifications">
+            <h2>Certifications</h2>
+            <div class="cert-list">
+              <article class="cert-row has-thumb">
+                <div>
+                  <h3>DataCamp Associate Data Scientist</h3>
+                  <p class="meta">DataCamp · Issued May 2026 · Expires May 2028</p>
+                  <p>Passed the DataCamp Associate Data Scientist certification covering Python, data cleaning, exploratory data analysis, statistics, visualization, machine learning, and practical workflows.</p>
+                  <div class="skills-line">Data Analysis · Business Data Management · Python · Machine Learning · Data Cleaning</div>
+                </div>
+                <img
+                  class="cert-thumb"
+                  src="Datacamp Certification.jpg"
+                  alt="DataCamp Associate Data Scientist certificate thumbnail"
+                />
+              </article>
+              <article class="cert-row">
+                <h3>Civil Service Examination Passer</h3>
+                <p class="meta">Civil Service Commission · Passed August 2025</p>
+                <p>Passed the Civil Service Examination, demonstrating eligibility, professional competency, and readiness for public service-related roles.</p>
+                <div class="skills-line">Professional Competency · Public Service Eligibility · Analytical Thinking</div>
+              </article>
+              <article class="cert-row">
+                <h3>Google Certifications</h3>
+                <p class="meta">Google · Issued Nov 2025</p>
+                <p>Completed Google certification focused on technology, analytical skills, and digital competencies.</p>
+                <div class="skills-line">Technologies · Analytical Skills</div>
+              </article>
+              <article class="cert-row">
+                <h3>AI Fundamentals Certificate</h3>
+                <p class="meta">DataCamp</p>
+                <p>Completed AI Fundamentals certification, gaining foundational knowledge in artificial intelligence, supervised learning, machine learning concepts, neural networks, and NLP.</p>
+                <div class="skills-line">Artificial Intelligence · Supervised Learning · Machine Learning Basics</div>
+              </article>
+              <article class="cert-row">
+                <h3>Data Literacy</h3>
+                <p class="meta">DataCamp</p>
+                <p>Completed Data Literacy certification, gaining knowledge in interpreting, analyzing, and communicating data effectively.</p>
+                <div class="skills-line">Data Analysis · Data Entry · Data Communication</div>
+              </article>
+              <article class="cert-row">
+                <h3>EF SET English Certificate</h3>
+                <p class="meta">EF SET · C2 Proficient · 76/100</p>
+                <p>Earned C2 Proficient English certification, showing strong English communication, reading, and comprehension skills.</p>
+                <div class="skills-line">English Communication · Writing · Speech</div>
+              </article>
+            </div>
+          </section>
+
+          <section id="contact">
+            <h2>Contact</h2>
+            <div class="contact-list">
+              <div class="contact-row">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16v12H4z" stroke="currentColor" stroke-width="1.8" /><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.8" /></svg>
+                <span>Email</span>
+                <a href="mailto:exssasha@gmail.com">exssasha@gmail.com</a>
+              </div>
+              <div class="contact-row">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.8" /><path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="1.8" /></svg>
+                <span>GitHub</span>
+                <a href="https://github.com/xashathebest" target="_blank" rel="noreferrer">github.com/xashathebest</a>
+              </div>
+              <div class="contact-row">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="1.8" /><path d="M7.5 10v7M7.5 7v.1M11 17v-4c0-2.3 4.5-2.4 4.5 0v4" stroke="currentColor" stroke-linecap="round" stroke-width="1.8" /></svg>
+                <span>LinkedIn</span>
+                <a href="https://www.linkedin.com/in/shahrukhbiao02/" target="_blank" rel="noreferrer">linkedin.com/in/shahrukhbiao02</a>
+              </div>
+              <div class="contact-row">
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.7 7-12a7 7 0 1 0-14 0c0 6.3 7 12 7 12Z" stroke="currentColor" stroke-width="1.8" /></svg>
+                <span>Location</span>
+                <strong>Zamboanga City, Philippines</strong>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <aside class="side-column">
+          <div class="experience-panel">
+            <div class="membership-card">
+              <div class="access-card">
+                <img
+                  class="certificate-card-image"
+                  src="Datacamp Certification.jpg"
+                  alt="DataCamp Associate Data Scientist Certificate"
+                />
+              </div>
+              <div class="side-banner">DataCamp Certified · Civil Service Exam Passer</div>
+            </div>
+
+            <h2>Experience</h2>
+            <div class="timeline">
+              <article class="timeline-item">
+                <span class="marker"></span>
+                <div class="timeline-card">
+                  <div class="year">Dec 2025 - Present</div>
+                  <h3>Back Office Employee / Data Operations</h3>
+                  <p class="meta">Vintazk Outsourcing · Full-time · Philippines · On-site</p>
+                  <p>Handles operational data across Excel, Asana, revenue platform workflows, and API-based extracts. Cleans and validates records, maintains tracking files, checks data integrity, and supports reporting visibility for business operations.</p>
+                  <div class="tags"><span class="tag">Data Cleaning</span><span class="tag">Data Integrity</span><span class="tag">Excel</span><span class="tag">Asana</span><span class="tag">API Data Extraction</span></div>
+                </div>
+              </article>
+              <article class="timeline-item">
+                <span class="marker"></span>
+                <div class="timeline-card">
+                  <div class="year">2025 - Present</div>
+                  <h3>Lead Programmer &amp; Designer</h3>
+                  <p class="meta">CloviaPH</p>
+                  <p>Builds and designs a full-stack bartering platform with product posting, trade matching, trust scoring, pickup workflows, and PWA support. Turns product requirements into usable interfaces, backend logic, and practical system flows.</p>
+                  <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Golang</span><span class="tag">MySQL</span><span class="tag">PWA</span></div>
+                </div>
+              </article>
+              <article class="timeline-item">
+                <span class="marker"></span>
+                <div class="timeline-card">
+                  <div class="year">Dec 2025 - Present</div>
+                  <h3>Senior Product Design Specialist</h3>
+                  <p class="meta">KadaKareer · Internship · Remote</p>
+                  <p>Designs high-level UI and UX for web pages, form submissions, admin dashboards, and product interfaces. Improves layout clarity, user flows, and dashboard readability for digital products.</p>
+                  <div class="tags"><span class="tag">Product Design</span><span class="tag">UI/UX</span><span class="tag">Admin Dashboards</span></div>
+                </div>
+              </article>
+              <article class="timeline-item">
+                <span class="marker"></span>
+                <div class="timeline-card">
+                  <div class="year">Jan 2025 - Present</div>
+                  <h3>Product Designer</h3>
+                  <p class="meta">KadaKareer · Internship · Remote</p>
+                  <p>Creates web pages, form flows, and dashboard interfaces with attention to usability, clean information structure, and responsive design for users and internal teams.</p>
+                  <div class="tags"><span class="tag">UI Design</span><span class="tag">UX Design</span><span class="tag">Product Thinking</span></div>
+                </div>
+              </article>
+              <article class="timeline-item">
+                <span class="marker"></span>
+                <div class="timeline-card">
+                  <div class="year">Jun 2023 - Dec 2025</div>
+                  <h3>Head Writer</h3>
+                  <p class="meta">Venom Publication · Full-time · Philippines · On-site</p>
+                  <p>Led content planning and writing, strengthening documentation, communication, audience analysis, and structured storytelling skills that support clear reporting and professional presentation.</p>
+                  <div class="tags"><span class="tag">Writing</span><span class="tag">Communication</span><span class="tag">Content Strategy</span></div>
+                </div>
+              </article>
+              <article class="timeline-item">
+                <span class="marker"></span>
+                <div class="timeline-card">
+                  <div class="year">2025 - Sep 2025</div>
+                  <h3>Intern</h3>
+                  <p class="meta">Huawei · Internship · Philippines · Hybrid</p>
+                  <p>Completed Huawei Seeds for the Future 2025 with exposure to SaaS, cloud concepts, technology ecosystems, and professional innovation practices.</p>
+                  <div class="tags"><span class="tag">SaaS</span><span class="tag">Technology</span><span class="tag">Cloud</span></div>
+                </div>
+              </article>
+              <article class="timeline-item">
+                <span class="marker"></span>
+                <div class="timeline-card">
+                  <div class="year">Jan 2025 - Jul 2025</div>
+                  <h3>Product Designer / Frontend Developer</h3>
+                  <p class="meta">Western Mindanao State University · Internship · Philippines</p>
+                  <p>Built frontend interfaces and product layouts for university-related systems, improving responsive presentation, usability, and web-based workflow design.</p>
+                  <div class="tags"><span class="tag">Frontend Development</span><span class="tag">UI Design</span><span class="tag">Web Development</span></div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery" aria-label="Professional gallery">
+          <a class="gallery-item" href="ShaProfile.jpg" aria-label="Profile photo">
+            <img src="ShaProfile.jpg" alt="Shah Rukh Khan D. Biao profile photo" />
+          </a>
+          <a
+            class="gallery-item contain"
+            href="DS Associate - LinkedIn.png"
+            aria-label="DataCamp Associate Data Scientist banner"
+          >
+            <img
+              src="DS Associate - LinkedIn.png"
+              alt="DataCamp Associate Data Scientist banner"
+            />
+          </a>
+          <a
+            class="gallery-item contain"
+            href="Datacamp Certification.jpg"
+            aria-label="DataCamp certificate screenshot"
+          >
+            <img
+              src="Datacamp Certification.jpg"
+              alt="DataCamp certificate screenshot"
+            />
+          </a>
+          <div class="gallery-item" aria-label="VinTrack operations dashboard highlight">
+            <div class="gallery-visual"><strong>VinTrack Dashboard</strong></div>
+          </div>
+          <div class="gallery-item" aria-label="CloviaPH product system highlight">
+            <div class="gallery-visual"><strong>CloviaPH System</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <span>Shah Rukh Khan D. Biao · Data Science Portfolio</span>
+        <span>Resume-style website focused on data, operations, and software.</span>
+      </footer>
+    </main>
+    <script>
+      const themeToggle = document.querySelector(".theme-toggle");
+      const profilePhoto = document.querySelector("#profilePhoto");
+
+      function setProfileImage(theme, animate = false) {
+        if (!profilePhoto) return;
+        const nextSource =
+          theme === "dark"
+            ? profilePhoto.dataset.darkSrc
+            : profilePhoto.dataset.lightSrc;
+
+        if (profilePhoto.getAttribute("src") === nextSource) return;
+
+        if (!animate) {
+          profilePhoto.setAttribute("src", nextSource);
+          return;
+        }
+
+        profilePhoto.style.opacity = "0";
+        window.setTimeout(() => {
+          profilePhoto.setAttribute("src", nextSource);
+          if (profilePhoto.complete) {
+            requestAnimationFrame(() => {
+              profilePhoto.style.opacity = "1";
+            });
+          } else {
+            profilePhoto.addEventListener(
+              "load",
+              () => {
+                profilePhoto.style.opacity = "1";
+              },
+              { once: true }
+            );
+          }
+        }, 90);
+      }
+
+      function syncThemeButton(theme) {
+        if (!themeToggle) return;
+        const isDark = theme === "dark";
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute(
+          "aria-label",
+          isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+      }
+
+      const initialTheme = document.documentElement.dataset.theme || "light";
+      setProfileImage(initialTheme);
+      syncThemeButton(initialTheme);
+
+      themeToggle?.addEventListener("click", () => {
+        const currentTheme = document.documentElement.dataset.theme || "light";
+        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+        document.documentElement.dataset.theme = nextTheme;
+        try {
+          localStorage.setItem("theme", nextTheme);
+        } catch {
+          // Theme still changes for the current session if storage is unavailable.
+        }
+        setProfileImage(nextTheme, true);
+        syncThemeButton(nextTheme);
+      });
+    </script>
+  </body>
+</html>
